@@ -8,6 +8,8 @@ const ROWS = [
   ["sharpness", "Sharpness (Laplacian var.)"],
   ["entropy", "Entropy"],
   ["uciqe", "UCIQE"],
+  ["psnr", "PSNR vs reference (dB)"],
+  ["ssim", "SSIM vs reference"],
 ];
 
 export default function TechniqueInfo({ technique, dataset, image }) {
@@ -20,14 +22,14 @@ export default function TechniqueInfo({ technique, dataset, image }) {
       <p><strong>Description:</strong> {technique.description}</p>
       <p><strong>Why selected:</strong> {technique.why}</p>
       <p><strong>Result / observation:</strong> {technique.result}</p>
-      <table>
+      {e && <table>
         <thead><tr><th>Metric (this image)</th><th>Original</th><th>Enhanced</th></tr></thead>
         <tbody>
-          {ROWS.map(([k, label]) => (
+          {ROWS.filter(([k]) => o[k] !== undefined).map(([k, label]) => (
             <tr key={k}><td>{label}</td><td>{o[k]}</td><td>{e[k]}</td></tr>
           ))}
         </tbody>
-      </table>
+      </table>}
     </div>
   );
 }

@@ -21,7 +21,7 @@ export default function Dashboard() {
     <div className="app">
       <header>
         <h1>Underwater Image Enhancement Viewer</h1>
-        <p className="muted">Compare original and enhanced underwater images from the UODD dataset.</p>
+        <p className="muted">Compare original and enhanced underwater images from the UODD and EUVP datasets.</p>
       </header>
 
       <DatasetSelector datasets={datasets} value={key} onChange={changeDataset} />

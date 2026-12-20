@@ -123,66 +123,78 @@
    "uciqe": 0.285
   }
  },
- "uodd_c": {
+ "euvp": {
   "original": {
-   "r_over_g": 0.618,
-   "b_over_g": 0.558,
-   "contrast": 42.835,
-   "brightness": 57.863,
-   "sharpness": 1503.041,
-   "entropy": 7.379,
-   "colorfulness": 43.488,
-   "uciqe": 0.407
+   "r_over_g": 0.217,
+   "b_over_g": 1.135,
+   "contrast": 36.466,
+   "brightness": 49.754,
+   "sharpness": 218.142,
+   "entropy": 6.898,
+   "colorfulness": 99.762,
+   "uciqe": 0.379,
+   "psnr": 16.542,
+   "ssim": 0.677
   },
   "white_balance": {
-   "r_over_g": 1.0,
-   "b_over_g": 0.998,
-   "contrast": 38.857,
-   "brightness": 49.359,
-   "sharpness": 1234.016,
-   "entropy": 7.234,
-   "colorfulness": 27.61,
-   "uciqe": 0.292
+   "r_over_g": 0.99,
+   "b_over_g": 1.0,
+   "contrast": 41.107,
+   "brightness": 48.605,
+   "sharpness": 246.777,
+   "entropy": 7.042,
+   "colorfulness": 44.916,
+   "uciqe": 0.311,
+   "psnr": 16.649,
+   "ssim": 0.695
   },
   "clahe": {
-   "r_over_g": 0.58,
-   "b_over_g": 0.523,
-   "contrast": 58.927,
-   "brightness": 51.594,
-   "sharpness": 5299.929,
-   "entropy": 7.731,
-   "colorfulness": 43.87,
-   "uciqe": 0.452
+   "r_over_g": 0.333,
+   "b_over_g": 1.125,
+   "contrast": 46.798,
+   "brightness": 52.11,
+   "sharpness": 960.027,
+   "entropy": 7.391,
+   "colorfulness": 92.24,
+   "uciqe": 0.411,
+   "psnr": 15.013,
+   "ssim": 0.61
   },
   "dehaze": {
-   "r_over_g": 0.608,
-   "b_over_g": 0.505,
-   "contrast": 48.847,
-   "brightness": 53.542,
-   "sharpness": 2214.274,
-   "entropy": 7.559,
-   "colorfulness": 48.038,
-   "uciqe": 0.448
+   "r_over_g": 0.213,
+   "b_over_g": 1.345,
+   "contrast": 38.876,
+   "brightness": 36.542,
+   "sharpness": 321.318,
+   "entropy": 6.888,
+   "colorfulness": 94.359,
+   "uciqe": 0.463,
+   "psnr": 15.547,
+   "ssim": 0.645
   },
   "fusion": {
-   "r_over_g": 0.996,
-   "b_over_g": 0.987,
-   "contrast": 43.365,
-   "brightness": 54.983,
-   "sharpness": 2426.862,
-   "entropy": 7.393,
-   "colorfulness": 26.06,
-   "uciqe": 0.285
+   "r_over_g": 0.989,
+   "b_over_g": 0.998,
+   "contrast": 40.979,
+   "brightness": 54.963,
+   "sharpness": 473.833,
+   "entropy": 7.111,
+   "colorfulness": 42.157,
+   "uciqe": 0.29,
+   "psnr": 14.263,
+   "ssim": 0.676
   },
   "enhanced": {
-   "r_over_g": 0.89,
-   "b_over_g": 0.785,
-   "contrast": 43.927,
-   "brightness": 57.096,
-   "sharpness": 2422.707,
-   "entropy": 7.402,
-   "colorfulness": 27.949,
-   "uciqe": 0.324
+   "r_over_g": 0.798,
+   "b_over_g": 1.044,
+   "contrast": 51.143,
+   "brightness": 48.917,
+   "sharpness": 398.646,
+   "entropy": 7.349,
+   "colorfulness": 62.785,
+   "uciqe": 0.392,
+   "psnr": 17.925,
+   "ssim": 0.717
   }
  }
 }

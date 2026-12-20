@@ -12,7 +12,7 @@ def uciqe(img):
     conl=np.percentile(L,99)-np.percentile(L,1)
     sat=chroma/np.sqrt(chroma**2+L**2+1e-6); mus=sat.mean()
     return float(0.4680*sc+0.2745*conl+0.2576*mus)
-def evaluate(img):
+def evaluate(img, gt=None):
     g=cv2.cvtColor(img,cv2.COLOR_BGR2GRAY)
     b,gr,r=[float(img[...,i].mean()) for i in range(3)]
     return dict(
@@ -20,4 +20,10 @@ def evaluate(img):
         contrast=round(float(g.std()),2),                  # grayscale std
         brightness=round(float(cv2.cvtColor(img,cv2.COLOR_BGR2LAB)[...,0].mean()*100/255),2),
         sharpness=round(float(cv2.Laplacian(g,cv2.CV_64F).var()),2),
-        entropy=round(entropy(g),3), colorfulness=round(colorfulness(img),2), uciqe=round(uciqe(img),4))
+        entropy=round(entropy(g),3), colorfulness=round(colorfulness(img),2), uciqe=round(uciqe(img),4),
+        **(reference_scores(img, gt) if gt is not None else {}))
+
+def reference_scores(img, gt):
+    """Full-reference scores (only for datasets that ship ground-truth images, e.g. EUVP)."""
+    from skimage.metrics import peak_signal_noise_ratio as psnr, structural_similarity as ssim
+    return dict(psnr=round(float(psnr(gt, img)),2), ssim=round(float(ssim(gt, img, channel_axis=2)),3))

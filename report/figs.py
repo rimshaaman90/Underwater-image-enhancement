@@ -2,7 +2,7 @@ import cv2, numpy as np, json, matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 A='../underwater-app/public/images'
 M=json.load(open('../processing/metrics.json'))
-DS=[('uodd_a','Dataset 1'),('uodd_b','Dataset 2'),('uodd_c','Dataset 3')]
+DS=[('uodd_a','Dataset 1'),('uodd_b','Dataset 2'),('euvp','Dataset 3')]
 rd=lambda ds,k,n: cv2.cvtColor(cv2.imread(f'{A}/{ds}/{k}/{n}'),cv2.COLOR_BGR2RGB)
 # 1 problem analysis: histograms of original image
 fig,ax=plt.subplots(2,3,figsize=(12,6))
@@ -46,5 +46,5 @@ tabs={}
 for ds,t in DS:
     tabs[ds]={}
     for k in ['original','white_balance','clahe','dehaze','fusion','enhanced']:
-        tabs[ds][k]={m:round(float(np.mean([M[ds][n][k][m] for n in M[ds]])),3) for m in ['r_over_g','b_over_g','contrast','brightness','sharpness','entropy','colorfulness','uciqe']}
+        tabs[ds][k]={m:round(float(np.mean([M[ds][n][k][m] for n in M[ds]])),3) for m in ['r_over_g','b_over_g','contrast','brightness','sharpness','entropy','colorfulness','uciqe']+(['psnr','ssim'] if ds=='euvp' else [])}
 json.dump(tabs,open('mean_metrics.json','w'),indent=1)

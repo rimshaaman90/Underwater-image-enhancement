@@ -27,6 +27,11 @@ def gamma(img, g=1.2):
     lut = np.array([(i / 255.0) ** (1 / g) * 255 for i in range(256)], np.uint8)
     return cv2.LUT(img, lut)
 
+def stretch(img, lo=0.5, hi=99.5):
+    """Linear contrast stretch between two percentiles."""
+    f = img.astype(np.float32); a, b = np.percentile(f, lo), np.percentile(f, hi)
+    return np.clip((f - a) / max(b - a, 1) * 255, 0, 255).astype(np.uint8)
+
 def unsharp(img, amount=0.8, sigma=2):
     blur = cv2.GaussianBlur(img, (0, 0), sigma)
     return cv2.addWeighted(img, 1 + amount, blur, -amount, 0)
@@ -102,6 +107,6 @@ BEST = {
                lambda im: gamma(clahe_lab(white_balance(im), 2.5), 1.15)),
     "uodd_b": ("UDCP dehazing → white balance → sharpening",
                lambda im: unsharp(white_balance(dehaze(im, omega=0.7), alpha=0.5, strength=0.6), 0.5)),
-    "uodd_c": ("Partial white balance → multi-scale fusion → denoising",
-               lambda im: denoise(fusion(im, wb_strength=0.55), 3)),
+    "euvp":   ("Red compensation + partial white balance → contrast stretch",
+               lambda im: stretch(white_balance(im, 1.0, 0.7), 0.5, 99.5)),
 }

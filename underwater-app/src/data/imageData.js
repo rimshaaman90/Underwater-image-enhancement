@@ -74,24 +74,25 @@ export const datasets = {
       fusion: "Balanced, natural look; haze is only partly removed.",
     },
   },
-  uodd_c: {
-    name: "Dataset 3 – UODD (bright, turbid water)",
-    source: "UODD, cluster C (481 images)",
-    problems: ["Washed-out, turbid look", "Uneven illumination (bright top, dark patches)", "Noise and green vegetation that fools white balance"],
+  euvp: {
+    name: "Dataset 3 – EUVP (blue cast, red lost)",
+    source: "EUVP (Enhancing Underwater Visual Perception), paired test samples",
+    problems: ["Strong blue cast, red almost completely absorbed (red ≈ 22% of green)", "Flat contrast, soft detail", "Small 256×256 images"],
     images: files,
+    hasReference: true,
     best: {
-      name: "Partial white balance → multi-scale fusion → denoising",
+      name: "Red compensation + partial white balance → contrast stretch",
       description:
-        "A reduced-strength white balance (55%) is fused with CLAHE and gamma versions through Laplacian pyramids, and non-local-means denoising cleans the result.",
-      why: "These scenes are already bright and contain real green algae, so full gray-world turns them purple. Fusion balances over- and under-exposed areas without halos.",
+        "Red compensation rebuilds the missing red from the green channel, a 70%-strength gray-world white balance removes the blue tint, and a 0.5–99.5 percentile stretch restores contrast.",
+      why: "EUVP has paired ground-truth images, so the pipeline was tuned on 13 other images using PSNR/SSIM and then evaluated on these 10. Strong CLAHE, fusion and dehazing all lowered PSNR; full-strength white balance over-corrected, so a partial one was used.",
       result:
-        "Colour cast reduced (R/G 0.62 → 0.89), sharpness up about 60% (1503 → 2423), highlights and shadows are better balanced and the result looks natural.",
+        "On the 10 test images PSNR rose from 16.5 to 17.9 dB, SSIM from 0.677 to 0.717, red/green from 0.22 to 0.80 and contrast from 36 to 51. It beat every single technique on both scores.",
     },
     observations: {
-      white_balance: "Over-corrects scenes with plants: pinkish or purple tint appears.",
-      clahe: "Highest contrast and sharpness but harsh, with the cast untouched.",
-      dehaze: "Moderate contrast gain, colours stay green-blue.",
-      fusion: "Closest to the chosen pipeline; the denoising step makes it smoother.",
+      white_balance: "Full-strength correction makes the colour neutral (R/G ≈ 1) but over-corrects some scenes and does not add contrast.",
+      clahe: "Strongest sharpness and contrast, but the blue cast stays and noise is amplified, so PSNR and SSIM drop.",
+      dehaze: "These images are blue, not hazy; dehazing makes the blue stronger and lowers PSNR.",
+      fusion: "Good colour but over-sharpened, and the lowest PSNR of all versions.",
     },
   },
 };
@@ -100,6 +101,14 @@ export const datasets = {
 export function techniquesFor(key) {
   const ds = datasets[key];
   const list = [{ id: "enhanced", ...ds.best }];
+  if (ds.hasReference)
+    list.push({
+      id: "reference",
+      name: "Ground-truth reference (EUVP)",
+      description: "The corrected reference image that ships with the EUVP dataset, shown for comparison.",
+      why: "Lets you judge how close the enhanced result is to a good-looking target.",
+      result: "Not produced by this project. It is the target that PSNR and SSIM are measured against.",
+    });
   Object.entries(common).forEach(([id, t]) =>
     list.push({ id, ...t, result: ds.observations[id] })
   );
@@ -107,7 +116,7 @@ export function techniquesFor(key) {
 }
 
 export function metricsFor(key, image, technique) {
-  return metrics[key][image][technique];
+  return metrics[key][image][technique] || null;
 }
 export function originalMetrics(key, image) {
   return metrics[key][image].original;
