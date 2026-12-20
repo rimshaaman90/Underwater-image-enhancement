@@ -1,0 +1,188 @@
+{
+ "uodd_a": {
+  "original": {
+   "r_over_g": 0.338,
+   "b_over_g": 0.666,
+   "contrast": 19.303,
+   "brightness": 46.521,
+   "sharpness": 42.251,
+   "entropy": 6.116,
+   "colorfulness": 51.047,
+   "uciqe": 0.311
+  },
+  "white_balance": {
+   "r_over_g": 1.0,
+   "b_over_g": 1.0,
+   "contrast": 18.696,
+   "brightness": 39.895,
+   "sharpness": 43.341,
+   "entropy": 6.064,
+   "colorfulness": 15.611,
+   "uciqe": 0.149
+  },
+  "clahe": {
+   "r_over_g": 0.39,
+   "b_over_g": 0.686,
+   "contrast": 33.015,
+   "brightness": 50.306,
+   "sharpness": 326.648,
+   "entropy": 6.974,
+   "colorfulness": 50.283,
+   "uciqe": 0.362
+  },
+  "dehaze": {
+   "r_over_g": 0.204,
+   "b_over_g": 0.555,
+   "contrast": 20.021,
+   "brightness": 34.44,
+   "sharpness": 104.937,
+   "entropy": 6.25,
+   "colorfulness": 58.259,
+   "uciqe": 0.368
+  },
+  "fusion": {
+   "r_over_g": 1.001,
+   "b_over_g": 0.998,
+   "contrast": 22.121,
+   "brightness": 48.658,
+   "sharpness": 124.222,
+   "entropy": 6.348,
+   "colorfulness": 15.454,
+   "uciqe": 0.155
+  },
+  "enhanced": {
+   "r_over_g": 1.0,
+   "b_over_g": 0.998,
+   "contrast": 30.252,
+   "brightness": 50.337,
+   "sharpness": 302.628,
+   "entropy": 6.836,
+   "colorfulness": 15.659,
+   "uciqe": 0.196
+  }
+ },
+ "uodd_b": {
+  "original": {
+   "r_over_g": 0.45,
+   "b_over_g": 0.756,
+   "contrast": 27.377,
+   "brightness": 50.973,
+   "sharpness": 61.64,
+   "entropy": 6.634,
+   "colorfulness": 50.999,
+   "uciqe": 0.318
+  },
+  "white_balance": {
+   "r_over_g": 1.0,
+   "b_over_g": 1.001,
+   "contrast": 26.713,
+   "brightness": 45.908,
+   "sharpness": 60.73,
+   "entropy": 6.592,
+   "colorfulness": 17.283,
+   "uciqe": 0.175
+  },
+  "clahe": {
+   "r_over_g": 0.462,
+   "b_over_g": 0.763,
+   "contrast": 39.077,
+   "brightness": 52.681,
+   "sharpness": 432.225,
+   "entropy": 7.206,
+   "colorfulness": 52.205,
+   "uciqe": 0.361
+  },
+  "dehaze": {
+   "r_over_g": 0.476,
+   "b_over_g": 0.681,
+   "contrast": 30.491,
+   "brightness": 35.993,
+   "sharpness": 166.277,
+   "entropy": 6.793,
+   "colorfulness": 53.336,
+   "uciqe": 0.377
+  },
+  "fusion": {
+   "r_over_g": 1.001,
+   "b_over_g": 0.999,
+   "contrast": 28.722,
+   "brightness": 53.346,
+   "sharpness": 165.027,
+   "entropy": 6.731,
+   "colorfulness": 16.524,
+   "uciqe": 0.173
+  },
+  "enhanced": {
+   "r_over_g": 0.786,
+   "b_over_g": 0.866,
+   "contrast": 29.93,
+   "brightness": 34.8,
+   "sharpness": 300.277,
+   "entropy": 6.8,
+   "colorfulness": 38.488,
+   "uciqe": 0.285
+  }
+ },
+ "uodd_c": {
+  "original": {
+   "r_over_g": 0.618,
+   "b_over_g": 0.558,
+   "contrast": 42.835,
+   "brightness": 57.863,
+   "sharpness": 1503.041,
+   "entropy": 7.379,
+   "colorfulness": 43.488,
+   "uciqe": 0.407
+  },
+  "white_balance": {
+   "r_over_g": 1.0,
+   "b_over_g": 0.998,
+   "contrast": 38.857,
+   "brightness": 49.359,
+   "sharpness": 1234.016,
+   "entropy": 7.234,
+   "colorfulness": 27.61,
+   "uciqe": 0.292
+  },
+  "clahe": {
+   "r_over_g": 0.58,
+   "b_over_g": 0.523,
+   "contrast": 58.927,
+   "brightness": 51.594,
+   "sharpness": 5299.929,
+   "entropy": 7.731,
+   "colorfulness": 43.87,
+   "uciqe": 0.452
+  },
+  "dehaze": {
+   "r_over_g": 0.608,
+   "b_over_g": 0.505,
+   "contrast": 48.847,
+   "brightness": 53.542,
+   "sharpness": 2214.274,
+   "entropy": 7.559,
+   "colorfulness": 48.038,
+   "uciqe": 0.448
+  },
+  "fusion": {
+   "r_over_g": 0.996,
+   "b_over_g": 0.987,
+   "contrast": 43.365,
+   "brightness": 54.983,
+   "sharpness": 2426.862,
+   "entropy": 7.393,
+   "colorfulness": 26.06,
+   "uciqe": 0.285
+  },
+  "enhanced": {
+   "r_over_g": 0.89,
+   "b_over_g": 0.785,
+   "contrast": 43.927,
+   "brightness": 57.096,
+   "sharpness": 2422.707,
+   "entropy": 7.402,
+   "colorfulness": 27.949,
+   "uciqe": 0.324
+  }
+ }
+}

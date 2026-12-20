@@ -1,0 +1,6 @@
+opencv-contrib-python
+numpy
+scikit-learn
+pandas
+matplotlib
+pillow

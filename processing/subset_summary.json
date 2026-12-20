@@ -1,0 +1,68 @@
+{
+ "uodd_a": {
+  "group_size": 1421,
+  "centroid": {
+   "r_over_g": 0.342,
+   "b_over_g": 0.66,
+   "gray_std": 19.873,
+   "dark_channel": 41.087,
+   "brightness": 94.937
+  },
+  "source": [
+   "Underwater-object-detection-dataset-main/imgs/train/003353.jpg",
+   "Underwater-object-detection-dataset-main/imgs/test/003663.jpg",
+   "Underwater-object-detection-dataset-main/imgs/test/003019.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/003192.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/003379.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/003017.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/003001.jpg",
+   "Underwater-object-detection-dataset-main/imgs/test/002644.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/003044.jpg",
+   "Underwater-object-detection-dataset-main/imgs/test/003724.jpg"
+  ]
+ },
+ "uodd_c": {
+  "group_size": 481,
+  "centroid": {
+   "r_over_g": 0.608,
+   "b_over_g": 0.566,
+   "gray_std": 37.685,
+   "dark_channel": 79.572,
+   "brightness": 131.059
+  },
+  "source": [
+   "Underwater-object-detection-dataset-main/imgs/train/002413.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/001994.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/001992.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/001966.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/001991.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/001964.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/001983.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/001965.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/002006.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/001922.jpg"
+  ]
+ },
+ "uodd_b": {
+  "group_size": 1292,
+  "centroid": {
+   "r_over_g": 0.456,
+   "b_over_g": 0.764,
+   "gray_std": 28.316,
+   "dark_channel": 60.89,
+   "brightness": 110.22
+  },
+  "source": [
+   "Underwater-object-detection-dataset-main/imgs/train/004084.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/002518.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/004539.jpg",
+   "Underwater-object-detection-dataset-main/imgs/test/003986.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/003071.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/003966.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/002326.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/002281.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/002681.jpg",
+   "Underwater-object-detection-dataset-main/imgs/train/002620.jpg"
+  ]
+ }
+}

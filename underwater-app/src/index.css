@@ -1,0 +1,27 @@
+:root { --bg:#0b1d2a; --panel:#12303f; --accent:#2fb5c9; --text:#e8f4f8; --muted:#8fb3c0; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, Segoe UI, Roboto, sans-serif; }
+.app { max-width: 980px; margin: 0 auto; padding: 20px; }
+h1 { margin:0 0 4px; } h2 { margin:0 0 10px; font-size:1.1rem; color:var(--accent); } h3 { margin:6px 0; }
+.muted { color:var(--muted); margin:4px 0; }
+.panel { background:var(--panel); border-radius:12px; padding:16px; margin:14px 0; }
+.btn-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.btn { background:#1c4557; color:var(--text); border:1px solid transparent; padding:8px 12px; border-radius:8px; cursor:pointer; }
+.btn:hover { border-color:var(--accent); } .btn.active { background:var(--accent); color:#04222b; font-weight:600; }
+.thumbs { display:grid; grid-template-columns: repeat(auto-fill, minmax(90px,1fr)); gap:8px; }
+.thumb { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:6px; cursor:pointer; border:3px solid transparent; }
+.thumb.sel { border-color:var(--accent); }
+.frame { overflow:hidden; border-radius:8px; background:#000; margin-top:10px; }
+.frame img, .slider-box img { width:100%; display:block; }
+.slider-box { position:relative; }
+.clip { position:absolute; inset:0; } .clip img { height:100%; object-fit:cover; }
+.handle { position:absolute; top:0; bottom:0; width:3px; background:#fff; transform:translateX(-50%); pointer-events:none; }
+.tag { position:absolute; top:8px; background:rgba(0,0,0,.6); padding:2px 8px; border-radius:6px; font-size:.8rem; }
+.tag.left { left:8px; } .tag.right { right:8px; }
+.range { width:100%; margin-top:8px; }
+.side { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .side figure { margin:0; } .side figcaption { text-align:center; margin-top:4px; color:var(--muted); }
+.zoom { margin-left:auto; display:flex; gap:8px; align-items:center; color:var(--muted); }
+.switch { display:flex; gap:8px; align-items:center; margin-top:10px; font-weight:600; }
+table { width:100%; border-collapse:collapse; margin-top:10px; font-size:.9rem; }
+th, td { text-align:left; padding:6px 8px; border-bottom:1px solid #1f4a5c; } th { color:var(--accent); }
+@media (max-width:640px) { .side { grid-template-columns:1fr; } }

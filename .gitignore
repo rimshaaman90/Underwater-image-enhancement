@@ -1,0 +1,4 @@
+node_modules/
+dist/
+__pycache__/
+processing/raw/uodd_repo/
